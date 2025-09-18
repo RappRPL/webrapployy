@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register - Portofolio</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div id="register-screen" class="login-container">
+        <div class="login-form">
+            <h2>Register</h2>
+            <form id="register-form">
+                <input type="text" id="reg-username" placeholder="Username" required />
+                <input type="password" id="reg-password" placeholder="Password" required />
+                <input type="password" id="reg-password-confirm" placeholder="Confirm Password" required />
+                <button type="submit">Register</button>
+            </form>
+            <p id="register-error" style="color: red; display: none;"></p>
+            <p>Sudah punya akun? <a href="login.html">Login</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const passwordConfirm = document.getElementById('reg-password-confirm').value;
+            const errorElem = document.getElementById('register-error');
+
+            if (password !== passwordConfirm) {
+                errorElem.textContent = "Password dan konfirmasi password tidak cocok.";
+                errorElem.style.display = "block";
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.find(u => u.username === username)) {
+                errorElem.textContent = "Username sudah digunakan.";
+                errorElem.style.display = "block";
+                return;
+            }
+
+            users.push({ username: username, password: password });
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Redirect to login page after successful registration
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
